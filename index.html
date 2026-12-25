@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en" data-l="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HumanFeel</title>
+<meta name="claude:search" content="Website for HumanFeel, a music brand that sells a worship MIDI bank and builds music software. Visitors play audio demos, read what the MIDI pack includes, see upcoming tools and follow a buy button to the store. Dark stage look with green spotlights, in English and Spanish.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07110c;--bg2:#0c1a13;--card:#112219;--ink:#eef5f0;--mute:#a9bdb1;--g:#2bd67b;--g2:#0f7a43;--line:#1e3a2a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;margin:0 0 .5em}
+h2{font-size:clamp(28px,4vw,42px)}h3{font-size:19px}
+a{color:var(--g)}img,video{max-width:100%;display:block}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-size:16px}
+.buy{background:var(--g);color:#04140b}.buy:hover{background:#4ae891}.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.lead{color:var(--mute);font-size:17px;max-width:62ch}
+html[data-l=en] .es,html[data-l=es] .en{display:none}
+:focus-visible{outline:3px solid var(--g);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:9;background:rgba(7,17,12,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);max-width:none}
+.logo{font:800 21px Sora,sans-serif;color:var(--ink);text-decoration:none;margin-right:auto}.logo b{color:var(--g)}
+nav .links{display:flex;gap:20px}nav .links a{color:var(--mute);text-decoration:none;font-weight:500}nav .links a:hover{color:var(--ink)}
+.lang{background:none;border:1.5px solid var(--line);color:var(--ink);border-radius:999px;min-height:40px;padding:0 14px;font:600 14px Inter;cursor:pointer}
+nav .btn{min-height:40px;padding:0 16px}
+@media(max-width:820px){nav .links{display:none}}
+</style>
+<nav><div class="wrap">
+ <a class="logo" href="#top" style="position:relative"><!--XMAS--><svg class="xhat" viewBox="0 0 64 48" aria-hidden="true"><path d="M8 38 C14 14 34 2 52 10 L44 18 C38 14 30 18 24 38 Z" fill="#d7263d"/><rect x="4" y="34" width="34" height="10" rx="5" fill="#fff"/><circle cx="54" cy="12" r="6" fill="#fff"/></svg><!--/XMAS-->Human<b>Feel</b></a>
+ <div class="links"><a href="#demos">Demos</a><a href="#bank"><span class="en">MIDI Bank</span><span class="es">Banco MIDI</span></a><a href="#estudio">HumanFeel Estudio</a><a href="#midibank">MIDI Bank app</a><a href="#musescore">MuseScore</a><a href="#software">Software</a><a href="#about"><span class="en">About</span><span class="es">Quién soy</span></a><a href="#faq">FAQ</a></div>
+ <button class="lang" id="lang" aria-label="Change language">ES</button>
+ <a class="btn buy" href="https://payhip.com/b/U9V6o"><span class="en">Buy $69</span><span class="es">Comprar $69</span></a>
+</div></nav>
+
+<style>
+.hero{background:radial-gradient(120% 80% at 80% 0%,#123d27 0%,var(--bg) 60%);padding-top:clamp(28px,5vw,64px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(36px,5.4vw,60px)}
+.price{display:flex;align-items:baseline;gap:14px;margin:22px 0}.price b{font:800 40px Sora}.price span{color:var(--mute)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;color:var(--mute);font-size:15px;padding:0;list-style:none}.facts li::before{content:"●";color:var(--g);margin-right:8px;font-size:10px;vertical-align:2px}
+.stage{border-radius:22px;overflow:hidden;box-shadow:0 30px 90px -20px rgba(43,214,123,.35),0 0 0 1px var(--line);aspect-ratio:1}
+.stage video{width:100%;height:100%;object-fit:cover}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.stage{order:-1;max-width:520px}}
+</style>
+<header class="band hero" id="top"><div class="wrap">
+ <div>
+  <p class="kick" style="margin:0 0 14px;font:600 14px Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#2BD67B"><span class="en">For students, producers, worship directors and music teachers</span><span class="es">Para estudiantes, productores, directores de alabanza y profesores de música</span></p>
+  <h1><span class="en">Start your songs today. Finish them fast.</span><span class="es">Empieza tus canciones hoy. Termínalas rápido.</span></h1>
+  <p class="lead"><span class="en">82 complete worship songs in MIDI, with every part already played by real musicians: drums, bass, keys, guitars, pads and more. Change the key, cut sections, rearrange the structure and make each song yours.</span><span class="es">82 canciones de alabanza completas en MIDI, con todas sus partes ya tocadas por músicos reales: batería, bajo, teclados, guitarras, pads y más. Cambia la tonalidad, corta secciones, reorganiza la estructura y haz cada canción tuya.</span></p>
+  <div class="price"><b>US$69</b><span class="en">one-time · instant download</span><span class="es">pago único · descarga al momento</span></div>
+  <div class="value" style="margin:-6px 0 18px;padding:12px 16px;border:1px solid rgba(43,214,123,.35);border-radius:14px;background:rgba(43,214,123,.07);max-width:560px;font-size:15px;line-height:1.5"><span class="en">Complete MIDI songs usually sell for <b>US$5 to $20 each</b>. At just $5 a song, these 82 would cost <b>US$410</b>. Here you get all 82 for <b>US$69</b>: about <b>84¢ per song</b>.</span><span class="es">Una canción MIDI completa suele venderse entre <b>US$5 y $20</b>. Aun a $5 cada una, estas 82 costarían <b>US$410</b>. Aquí te llevas las 82 por <b>US$69</b>: unos <b>84 centavos por canción</b>.</span></div>
+  <div class="cta"><a class="btn buy" href="https://payhip.com/b/U9V6o"><span class="en">Buy the MIDI Bank</span><span class="es">Comprar el banco MIDI</span></a><a class="btn ghost" href="#demos"><span class="en">Listen to the demos</span><span class="es">Escuchar los demos</span></a></div>
+  <ul class="facts"><li><span class="en">164 MIDI files</span><span class="es">164 archivos MIDI</span></li><li><span class="en">No vocal tracks</span><span class="es">Sin pistas de voz</span></li><li><span class="en">Royalty-free for your music</span><span class="es">Libre de regalías para tu música</span></li></ul>
+ </div>
+ <div class="stage"><video src="media/hero.mp4" poster="media/cover.jpg" autoplay muted loop playsinline aria-label="HumanFeel Worship MIDI Bank cover"></video></div>
+</div></header>
+
+<style>
+#demos{background:var(--bg2)}
+.dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px;margin-top:26px}
+.d{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px 12px 12px}
+.d.on{border-color:var(--g);background:#143024}
+.pl{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--g);color:#04140b;cursor:pointer;display:grid;place-items:center}
+.pl svg{width:18px;height:18px}
+.d .t{font-weight:600;line-height:1.3}.d .s{color:var(--mute);font-size:14px}
+.bar{height:3px;background:var(--line);border-radius:3px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--g)}
+.ab{display:flex;flex:none;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.ab button{border:0;background:transparent;color:var(--mute);font:600 12px Inter,sans-serif;padding:7px 11px;cursor:pointer}
+.ab button.on{background:var(--g);color:#04140b}
+.grp .gs{display:block;font:400 14px Inter,sans-serif;color:var(--mute);margin-top:4px}
+.grp{grid-column:1/-1;margin:18px 0 0;font:600 18px Sora,sans-serif;color:#2BD67B}
+.note{color:var(--mute);font-size:14px;margin-top:18px}
+</style>
+<style>
+.who h2{max-width:22ch}
+.who .lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:60ch;margin:0 0 28px}
+.who .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.who .it{border:1px solid var(--line);border-radius:14px;padding:18px 16px;background:rgba(255,255,255,.02)}
+.who .it b{display:block;font:600 16px Sora,sans-serif;margin-bottom:6px}
+.who .it span{color:var(--mute);font-size:14px}
+.who .punch{margin:28px 0 0;font:600 clamp(20px,2.4vw,28px) Sora,sans-serif}
+.who .punch em{font-style:normal;color:#2BD67B}
+@media(max-width:900px){.who .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band who" id="who"><div class="wrap">
+ <h2><span class="en">Need a place to start? These MIDI files are for you.</span><span class="es">¿Necesitas por dónde empezar? Estos MIDI son para ti.</span></h2>
+ <p class="lead"><span class="en">Complete songs with every part already played: drums, bass, keys, guitars, pads and more. Open them, use them, and make them yours.</span><span class="es">Canciones completas con todas sus partes ya tocadas: batería, bajo, teclados, guitarras, pads y más. Ábrelas, úsalas y hazlas tuyas.</span></p>
+ <div class="grid">
+  <div class="it"><b><span class="en">Students</span><span class="es">Estudiantes</span></b><span class="en">See how every instrument fits in a real arrangement.</span><span class="es">Mira cómo encaja cada instrumento en un arreglo real.</span></div>
+  <div class="it"><b><span class="en">New producers</span><span class="es">Productores que empiezan</span></b><span class="en">Start from a full song instead of a blank screen.</span><span class="es">Empieza con una canción completa, no con la pantalla en blanco.</span></div>
+  <div class="it"><b><span class="en">Worship directors</span><span class="es">Directores de alabanza</span></b><span class="en">Rehearse, fill missing parts and prepare your band.</span><span class="es">Ensaya, cubre partes que faltan y prepara a tu banda.</span></div>
+  <div class="it"><b><span class="en">Music project leaders</span><span class="es">Directores de proyectos musicales</span></b><span class="en">A solid base for any arrangement or production.</span><span class="es">Una base sólida para cualquier arreglo o producción.</span></div>
+  <div class="it"><b><span class="en">Music teachers</span><span class="es">Profesores de música</span></b><span class="en">Ready-made material to teach parts, styles and form.</span><span class="es">Material listo para enseñar partes, estilos y forma.</span></div>
+ </div>
+ <p class="punch"><span class="en">Change the key, the tempo, the structure. <em>Cut it, rearrange it, adapt it to you.</em></span><span class="es">Cambia la tonalidad, el tempo, la estructura. <em>Córtala, reorganízala, adáptala a ti.</em></span></p>
+</div></section>
+<section class="band" id="demos"><div class="wrap">
+ <h2><span class="en">Hear it before you buy</span><span class="es">Escúchalo antes de comprar</span></h2>
+ <p class="lead"><span class="en">Twenty-two 30-second previews, each as MIDI and as the original song: worship, synth pop, pop-rock, EDM, orchestral, latin, gospel, trap, drill, R&amp;B and neo-soul. Press play on any of them.</span><span class="es">Veintidós demos de 30 segundos, cada uno en MIDI y en la canción original: alabanza, synth pop, pop-rock, EDM, orquestal, latino, gospel, trap, drill, R&amp;B y neo-soul. Dale play a cualquiera.</span></p>
+ <div class="dl" id="dl"></div>
+ <p class="note"><span class="en">The demos are these MIDI files played with virtual instruments. You receive the MIDI files only, no audio.</span><span class="es">Los demos son estos MIDI tocados con instrumentos virtuales. Recibes solo los archivos MIDI, no audio.</span></p>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.cover{border-radius:18px;box-shadow:0 0 0 1px var(--line)}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0 26px}
+.nums div{background:var(--card);border-radius:14px;padding:16px;border:1px solid var(--line)}.nums b{display:block;font:800 34px Sora;color:var(--g)}.nums span{color:var(--mute);font-size:14px}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:22px}.vs div{border:1px solid var(--line);border-radius:14px;padding:16px}.vs p{margin:0;color:var(--mute)}
+.list{padding:0;list-style:none;margin:0 0 20px}.list li{padding:9px 0;border-bottom:1px solid var(--line)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}.tags span{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px;color:var(--mute)}
+@media(max-width:820px){.two{grid-template-columns:1fr}.cover{max-width:440px}}
+@media(max-width:480px){.nums,.vs{grid-template-columns:1fr}}
+</style>
+<style>
+#estudio{background:var(--bg2)}
+.est .shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:28px 0}
+.est .shots .big{grid-column:1/-1}
+.est .shots.ms{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.est .shots.ms img{background:#222326}
+.est .shots figure{margin:0;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px var(--line);background:#111}
+.est .shots img{width:100%;display:block}
+.est .shots figcaption{padding:10px 14px;font-size:14px;color:var(--mute);background:var(--card)}
+.est .fs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.est .f{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--card)}
+.est .f h3{margin:0 0 8px;font:600 17px Sora,sans-serif}.est .f p{margin:0;color:var(--mute);font-size:15px}
+.est .tag{display:inline-block;margin:0 0 12px;padding:5px 12px;border-radius:999px;background:rgba(43,214,123,.15);color:#2BD67B;font:600 13px Sora,sans-serif}
+@media(max-width:820px){.est .shots{grid-template-columns:1fr}}
+</style>
+<section class="band est" id="tech"><div class="wrap">
+ <span class="tag"><span class="en">The technology behind pro tracks</span><span class="es">La tecnología detrás de las pistas profesionales</span></span>
+ <h2><span class="en">One MIDI file, every instrument you own</span><span class="es">Un archivo MIDI, todos tus instrumentos</span></h2>
+ <p class="lead"><span class="en">Today anyone can make near-professional tracks at home, because MIDI drives every modern instrument. The same file plays a keyboard, an electronic drum kit, a MIDI guitar or a digital saxophone, and sounds as good as the instrument you put behind it.</span><span class="es">Hoy cualquiera puede hacer pistas casi profesionales en casa, porque el MIDI mueve todos los instrumentos modernos. El mismo archivo toca un teclado, una batería electrónica, una guitarra MIDI o un saxofón digital, y suena tan bien como el instrumento que le pongas.</span></p>
+ <div class="fs"><div class="f"><h3><span class="en">Keyboards and controllers</span><span class="es">Teclados y controladores</span></h3><p><span class="en">Any MIDI keyboard, stage piano or workstation plays every part with its own sounds.</span><span class="es">Cualquier teclado MIDI, piano de escenario o workstation toca cada parte con sus propios sonidos.</span></p></div><div class="f"><h3><span class="en">Electronic drums and pads</span><span class="es">Baterías electrónicas y pads</span></h3><p><span class="en">Electronic drum kits, drum machines and pad controllers like MPC-style pads or Launchpad-style grids read the drum track as is.</span><span class="es">Baterías electrónicas, cajas de ritmos y controladores de pads tipo MPC o Launchpad leen la pista de batería tal cual.</span></p></div><div class="f"><h3><span class="en">MIDI guitars and basses</span><span class="es">Guitarras y bajos MIDI</span></h3><p><span class="en">Guitar-to-MIDI pickups and virtual guitars and basses turn the guitar and bass parts into real strumming and picking.</span><span class="es">Pastillas de guitarra a MIDI y guitarras y bajos virtuales convierten las partes de guitarra y bajo en rasgueo y punteo reales.</span></p></div><div class="f"><h3><span class="en">Digital saxophones and wind controllers</span><span class="es">Saxofones digitales y controladores de viento</span></h3><p><span class="en">Wind controllers, digital saxophones and expressive virtual horns use the breath data in the humanized files.</span><span class="es">Controladores de viento, saxofones digitales y metales virtuales expresivos aprovechan los datos de respiración de los archivos humanizados.</span></p></div><div class="f"><h3><span class="en">Virtual instruments</span><span class="es">Instrumentos virtuales</span></h3><p><span class="en">Orchestral libraries, virtual drummers, pianos, synths and SoundFonts in Logic, Ableton, FL Studio, Cubase or Reaper.</span><span class="es">Librerías orquestales, bateristas virtuales, pianos, sintetizadores y SoundFonts en Logic, Ableton, FL Studio, Cubase o Reaper.</span></p></div><div class="f"><h3><span class="en">Live and church setups</span><span class="es">En vivo y en la iglesia</span></h3><p><span class="en">Backing-track players, arranger keyboards and lighting or click systems that follow MIDI for services and concerts.</span><span class="es">Reproductores de pistas, teclados arreglistas y sistemas de luces o click que siguen el MIDI para cultos y conciertos.</span></p></div></div>
+</div></section>
+<section class="band est" id="plugins"><div class="wrap">
+ <span class="tag"><span class="en">My studio</span><span class="es">Mi estudio</span></span>
+ <h2><span class="en">The Kontakt instruments I use to get close to the original sound</span><span class="es">Los instrumentos de Kontakt que uso para acercarme al sonido original</span></h2>
+ <p class="lead"><span class="en">These MIDI files play with any sound, but this is what I load in Kontakt (Native Instruments) when I want them to sound like a real band. Every song guide tells you which type of instrument fits each track.</span><span class="es">Estos MIDI suenan con cualquier sonido, pero esto es lo que cargo en Kontakt (Native Instruments) cuando quiero que suenen como una banda real. La guía de cada canción te dice qué tipo de instrumento va en cada pista.</span></p>
+ <div class="fs"><div class="f"><h3><span class="en">Pianos and keys</span><span class="es">Pianos y teclados</span></h3><p><span class="en">Alicia's Keys, The Gentleman, The Giant, The Grandeur, The Maverick, Una Corda, Noire</span><span class="es">Alicia's Keys, The Gentleman, The Giant, The Grandeur, The Maverick, Una Corda, Noire</span></p></div><div class="f"><h3><span class="en">Guitars</span><span class="es">Guitarras</span></h3><p><span class="en">Session Guitarist: Strummed Acoustic, Strummed Acoustic 2, Picked Acoustic and Picked Nylon</span><span class="es">Session Guitarist: Strummed Acoustic, Strummed Acoustic 2, Picked Acoustic y Picked Nylon</span></p></div><div class="f"><h3><span class="en">Strings</span><span class="es">Cuerdas</span></h3><p><span class="en">Session Strings Pro 2, Symphony Series String Ensemble, Action Strings</span><span class="es">Session Strings Pro 2, Symphony Series String Ensemble, Action Strings</span></p></div><div class="f"><h3><span class="en">Brass and winds</span><span class="es">Metales y vientos</span></h3><p><span class="en">Symphony Series Brass Ensemble, Brass Solo and Woodwind Ensemble</span><span class="es">Symphony Series Brass Ensemble, Brass Solo y Woodwind Ensemble</span></p></div><div class="f"><h3><span class="en">Percussion and Latin</span><span class="es">Percusión y latino</span></h3><p><span class="en">Symphony Series Percussion, Cuba</span><span class="es">Symphony Series Percussion, Cuba</span></p></div><div class="f"><h3><span class="en">Choirs and textures</span><span class="es">Coros y texturas</span></h3><p><span class="en">Jacob Collier Audience Choir, Super 8</span><span class="es">Jacob Collier Audience Choir, Super 8</span></p></div></div>
+ <p class="note" style="margin-top:18px"><span class="en">Product names belong to their owners. HumanFeel is not affiliated with or sponsored by Native Instruments.</span><span class="es">Los nombres de productos pertenecen a sus dueños. HumanFeel no está afiliado ni patrocinado por Native Instruments.</span></p>
+</div></section>
+<section class="band est" id="estudio"><div class="wrap">
+ <span class="tag"><span class="en">Coming soon · the companion app · Mac first, Windows in spring 2027</span><span class="es">Muy pronto · la app compañera · primero Mac, Windows en primavera de 2027</span></span>
+ <h2><span class="en">HumanFeel Estudio: turn these MIDI files into your own songs</span><span class="es">HumanFeel Estudio: convierte estos MIDI en tus propias canciones</span></h2>
+ <p class="lead"><span class="en">Load any song from the bank and it becomes yours: cut it, change the key, rearrange it, make it sound human and mix it like a record. One program, from the first idea to the finished song.</span><span class="es">Carga cualquier canción del banco y se vuelve tuya: córtala, cámbiale la tonalidad, reorganízala, haz que suene humana y mézclala como un disco. Un solo programa, de la primera idea a la canción terminada.</span></p>
+ <div class="shots">
+  <figure class="big"><img src="media/hf_d_mix.jpg" alt="HumanFeel Estudio mix presets, dark view" loading="lazy"><figcaption><span class="en">30 professional mix presets by genre: levels, panning, effects and humanization in one click</span><span class="es">30 mezclas profesionales por género: niveles, paneo, efectos y humanización en un clic</span></figcaption></figure>
+  <figure class=""><img src="media/hf_d_main.jpg" alt="HumanFeel Estudio main view, dark" loading="lazy"><figcaption><span class="en">The whole band, with chords detected on every bar</span><span class="es">Toda la banda, con los acordes detectados en cada compás</span></figcaption></figure>
+  <figure class=""><img src="media/hf_pianoroll.jpg" alt="Piano roll before and after humanizing, light view" loading="lazy"><figcaption><span class="en">Before and after: from robotic to human</span><span class="es">Antes y después: de robótico a humano</span></figcaption></figure>
+  <figure class=""><img src="media/hf_d_band.jpg" alt="Kids band arranger, dark view" loading="lazy"><figcaption><span class="en">Kids band: each child plays only what they know</span><span class="es">Banda infantil: cada niño toca solo lo que sabe</span></figcaption></figure>
+  <figure class=""><img src="media/hf_partes.jpg" alt="Song cut into parts, light view" loading="lazy"><figcaption><span class="en">The song cut into parts, ready to rearrange</span><span class="es">La canción cortada en partes, lista para reorganizar</span></figcaption></figure>
+ </div>
+ <p class="note" style="margin:-14px 0 26px"><span class="en">Dark or light: slide the view from cream to dark gray, whatever your eyes prefer.</span><span class="es">Oscuro o claro: desliza la vista de crema a gris oscuro, como prefieras.</span></p>
+ <div class="fs"><div class="f"><h3><span class="en">Real musician feel</span><span class="es">Toque de músico real</span></h3><p><span class="en">Real drummer hands, pocket, phrasing and dynamics, instrument by instrument. Hi-hat and cymbals sit soft under the snare, like a real drummer.</span><span class="es">Manos de baterista, pocket, fraseo y dinámica, instrumento por instrumento. Charles y platillos suaves debajo de la caja, como un baterista de verdad.</span></p></div><div class="f"><h3><span class="en">The whole band breathes together</span><span class="es">Toda la banda respira junta</span></h3><p><span class="en">Five knobs move every track at once: energy, variation, interaction, openness and human tempo. Your notes never change.</span><span class="es">Cinco perillas mueven todas las pistas a la vez: energía, variación, interacción, apertura y tempo humano. Tus notas nunca cambian.</span></p></div><div class="f"><h3><span class="en">Cut the song into parts</span><span class="es">Corta la canción en partes</span></h3><p><span class="en">Intro, verse, chorus, bridge… Duplicate a chorus, remove a verse or build a new structure in seconds.</span><span class="es">Intro, verso, coro, puente… Duplica un coro, quita un verso o arma una estructura nueva en segundos.</span></p></div><div class="f"><h3><span class="en">Change key and time signature</span><span class="es">Cambia tonalidad y compás</span></h3><p><span class="en">Move the whole band to your singer's key, or turn a 4/4 song into 6/8, 3/4 or 12/8.</span><span class="es">Pasa toda la banda a la tonalidad de tu cantante, o convierte una canción de 4/4 en 6/8, 3/4 o 12/8.</span></p></div><div class="f"><h3><span class="en">Arrange like a pro</span><span class="es">Arregla como un profesional</span></h3><p><span class="en">Harmonize a melody, add countermelodies, orchestrate for strings and brass, reharmonize and try new cadences.</span><span class="es">Armoniza una melodía, añade contracantos, orquesta para cuerdas y metales, rearmoniza y prueba cadencias nuevas.</span></p></div><div class="f"><h3><span class="en">Professional mix presets</span><span class="es">Presets de mezcla profesional</span></h3><p><span class="en">30 complete mixes by genre, from modern stadium worship to gospel, latin, jazz and orchestral: levels, panning, EQ, compression and reverb for every instrument.</span><span class="es">30 mezclas completas por género, del worship moderno de estadio al gospel, latino, jazz y orquestal: volumen, paneo, ecualización, compresión y reverb para cada instrumento.</span></p></div><div class="f"><h3><span class="en">Kids band arranger</span><span class="es">Arreglista de banda infantil</span></h3><p><span class="en">Tell it what each child can play and it writes a part for each one, then exports the scores to MuseScore. Made for music teachers.</span><span class="es">Dile qué sabe tocar cada niño y escribe una parte para cada uno; luego exporta las partituras a MuseScore. Hecho para profesores de música.</span></p></div><div class="f"><h3><span class="en">Audio to MIDI</span><span class="es">De audio a MIDI</span></h3><p><span class="en">Turn a recording into MIDI: voice, guitar, bass, piano and chords too, offline. Drums are not included.</span><span class="es">Convierte una grabación en MIDI: voz, guitarra, bajo, piano y también acordes, sin internet. La batería no.</span></p></div><div class="f"><h3><span class="en">Your own sounds</span><span class="es">Tus propios sonidos</span></h3><p><span class="en">Load your SoundFonts and play the band with the sounds you like, then export to Logic and finish it there.</span><span class="es">Carga tus SoundFonts y toca la banda con los sonidos que te gustan, luego exporta a Logic y termínala allí.</span></p></div></div>
+
+ <div style="margin-top:34px;padding:26px;border:1px solid var(--line);border-radius:18px">
+  <p style="margin:0 0 14px;font-size:20px;font-weight:700;line-height:1.35"><span class="en">The bank gives you the band. HumanFeel Estudio makes it play like YOUR band, and sound like a record.</span><span class="es">El banco te da la banda. HumanFeel Estudio la hace tocar como TU banda, y sonar como un disco.</span></p>
+  <h3 style="margin:0 0 6px"><span class="en">What you can do with one song from the bank, step by step</span><span class="es">Lo que puedes hacer con una canción del banco, paso a paso</span></h3>
+  <ol style="margin:0;padding-left:22px;line-height:1.65">
+   <li><b><span class="en">Open the song.</span><span class="es">Abre la canción.</span></b> <span class="en">The whole band appears, with the chords detected on every bar.</span><span class="es">Aparece toda la banda, con los acordes detectados en cada compás.</span></li>
+   <li><b><span class="en">Give it human feel.</span><span class="es">Dale sentimiento humano.</span></b> <span class="en">Real drummer hands, pocket, phrasing and dynamics, instrument by instrument. From robotic to alive.</span><span class="es">Manos de baterista, pocket, fraseo y dinámica, instrumento por instrumento. De robótico a vivo.</span></li>
+   <li><b><span class="en">Shape the whole band with five knobs.</span><span class="es">Moldea toda la banda con cinco perillas.</span></b> <span class="en">Softer for a prayer moment, stronger for the chorus: every track follows.</span><span class="es">Más suave para un momento de oración, más fuerte para el coro: todas las pistas te siguen.</span></li>
+   <li><b><span class="en">Cut and rearrange.</span><span class="es">Corta y reorganiza.</span></b> <span class="en">The song is split into parts: repeat a chorus, shorten the intro, end on the bridge.</span><span class="es">La canción viene en partes: repite un coro, acorta la intro, termina en el puente.</span></li>
+   <li><b><span class="en">Fit it to your musicians.</span><span class="es">Ajústala a tus músicos.</span></b> <span class="en">Kids band mode: each child plays only what they know, the rest stays in the track.</span><span class="es">Modo banda de niños: cada niño toca solo lo que sabe, y lo demás queda en la pista.</span></li>
+   <li><b><span class="en">Mix it like a record.</span><span class="es">Mézclala como un disco.</span></b> <span class="en">30 professional mix presets by genre: levels, panning and effects in one click. Then export to your DAW.</span><span class="es">30 mezclas profesionales por género: niveles, paneo y efectos en un clic. Luego exporta a tu DAW.</span></li>
+  </ol>
+  <p style="margin:16px 0 0;font-size:14px;color:var(--mute)"><span class="en">Mac first (Apple Silicon), Windows version in spring 2027. Coming soon: the Mac version arrives here once it is signed by Apple.</span><span class="es">Primero para Mac (Apple Silicon); la versión para Windows llega en la primavera de 2027. Muy pronto: la de Mac llega aquí cuando tenga la firma de Apple.</span></p>
+ </div>
+</div></section>
+<section class="band est" id="midibank"><div class="wrap">
+ <span class="tag"><span class="en">Coming soon · software · Mac first, Windows in spring 2027</span><span class="es">Muy pronto · software · primero Mac, Windows en primavera de 2027</span></span>
+ <h2><span class="en">HumanFeel MIDI Bank: a library of whole-band song sections</span><span class="es">HumanFeel MIDI Bank: una librería de secciones con la banda completa</span></h2>
+ <p class="lead"><span class="en">Most libraries give you one instrument at a time. This one cuts complete songs into verses, choruses and bridges with every instrument playing, files them by genre, and lets you change the chords, the harmony and the cadences before you build your own song.</span><span class="es">La mayoría de librerías te dan un instrumento a la vez. Esta corta canciones completas en versos, coros y puentes con todos los instrumentos sonando, las archiva por género y te deja cambiar los acordes, la armonía y las cadencias antes de armar tu propia canción.</span></p>
+ <div class="shots">
+  <figure class="big"><img src="media/mb_banco.jpg" alt="HumanFeel MIDI Bank section library" loading="lazy"><figcaption><span class="en">Your bank of sections: Electric Praise cut into verses, pre-chorus, chorus and bridge</span><span class="es">Tu banco de secciones: Electric Praise cortada en versos, pre-coro, coro y puente</span></figcaption></figure>
+  <figure class=""><img src="media/mb_trocear.jpg" alt="Song cut into sections automatically" loading="lazy"><figcaption><span class="en">Parts detected automatically, ready to save</span><span class="es">Partes detectadas automáticamente, listas para guardar</span></figcaption></figure>
+  <figure class=""><img src="media/mb_editor.jpg" alt="Section editor with the whole band" loading="lazy"><figcaption><span class="en">Edit each section with the whole band</span><span class="es">Edita cada sección con toda la banda</span></figcaption></figure>
+ </div>
+ <div class="fs"><div class="f"><h3><span class="en">Detects the parts by itself</span><span class="es">Detecta las partes solo</span></h3><p><span class="en">Load a song and it finds the intro, verses, pre-chorus, chorus and bridge, then cuts it bar by bar.</span><span class="es">Cargas una canción y encuentra la intro, los versos, el pre-coro, el coro y el puente, y la corta compás por compás.</span></p></div><div class="f"><h3><span class="en">Search fragments, not loops</span><span class="es">Busca fragmentos, no loops</span></h3><p><span class="en">Need just a chorus? A bridge in A minor at 120 BPM? Search by genre, part, key, tempo or song. Each fragment is the whole band, every instrument together.</span><span class="es">¿Necesitas solo un coro? ¿Un puente en La menor a 120 BPM? Busca por género, parte, tonalidad, tempo o canción. Cada fragmento es la banda entera, todos los instrumentos juntos.</span></p></div><div class="f"><h3><span class="en">Your bank, organized</span><span class="es">Tu banco, organizado</span></h3><p><span class="en">Every section is filed in folders by genre and song, with tags. It also sorts your loose MIDI files into folders automatically.</span><span class="es">Cada sección se archiva en carpetas por género y canción, con etiquetas. También ordena tus MIDI sueltos en carpetas automáticamente.</span></p></div><div class="f"><h3><span class="en">Change the chords and the harmony</span><span class="es">Cambia los acordes y la armonía</span></h3><p><span class="en">Reharmonize a section, change the chord of any range, copy and paste progressions, and get harmony and cadence suggestions.</span><span class="es">Rearmoniza una sección, cambia el acorde de cualquier rango, copia y pega progresiones y recibe sugerencias de armonía y cadencias.</span></p></div><div class="f"><h3><span class="en">Key, tempo and meter</span><span class="es">Tonalidad, tempo y métrica</span></h3><p><span class="en">Transpose the whole band, change the tempo, or turn 4/4 into 6/8 or 3/4: the drums get a new pattern for the new meter.</span><span class="es">Transporta toda la banda, cambia el tempo o pasa de 4/4 a 6/8 o 3/4: la batería recibe un patrón nuevo para el compás nuevo.</span></p></div><div class="f"><h3><span class="en">Orchestrate and humanize</span><span class="es">Orquesta y humaniza</span></h3><p><span class="en">Add countermelodies, harmonize a melody, orchestrate, and give every track a human feel with simple knobs.</span><span class="es">Añade contracantos, armoniza una melodía, orquesta y dale sentimiento humano a cada pista con perillas sencillas.</span></p></div><div class="f"><h3><span class="en">Build new songs from the pieces</span><span class="es">Arma canciones nuevas con las piezas</span></h3><p><span class="en">Join a verse from one song with a chorus from another, save variations and export packs to your DAW.</span><span class="es">Une un verso de una canción con el coro de otra, guarda variaciones y exporta packs a tu DAW.</span></p></div></div>
+
+ <div style="margin-top:34px;padding:26px;border:1px solid var(--line);border-radius:18px">
+  <p style="margin:0 0 14px;font-size:20px;font-weight:700;line-height:1.35"><span class="en">82 songs in the bank. With this app, each one becomes dozens of new songs: your key, your chords, your tempo, your structure. The whole band follows you.</span><span class="es">82 canciones en el banco. Con esta app, cada una se convierte en decenas de canciones nuevas: tu tonalidad, tus acordes, tu tempo, tu estructura. Toda la banda te sigue.</span></p>
+  <h3 style="margin:0 0 6px"><span class="en">How it works with your MIDI bank, step by step</span><span class="es">Cómo funciona con tu banco MIDI, paso a paso</span></h3>
+  <p style="margin:0 0 16px;color:var(--mute)"><span class="en">The bank gives you the songs. HumanFeel MIDI Bank turns them into YOUR songs. Example: your worship team plays in G, the song is in A, you need a short intro and a slower chorus for Sunday.</span><span class="es">El banco te da las canciones. HumanFeel MIDI Bank las convierte en TUS canciones. Ejemplo: tu equipo de alabanza toca en Sol, la canción está en La, y para el domingo necesitas una intro corta y un coro más lento.</span></p>
+  <ol style="margin:0;padding-left:22px;line-height:1.65">
+   <li><b><span class="en">Load a song from the bank.</span><span class="es">Carga una canción del banco.</span></b> <span class="en">Drag any MIDI from the 82 songs into the app.</span><span class="es">Arrastra cualquier MIDI de las 82 canciones a la app.</span></li>
+   <li><b><span class="en">It cuts the song into parts by itself.</span><span class="es">La app la corta en partes sola.</span></b> <span class="en">Intro, verses, pre-chorus, chorus and bridge, each one with the whole band.</span><span class="es">Intro, versos, pre-coro, coro y puente, cada parte con la banda entera.</span></li>
+   <li><b><span class="en">Change the key in one click.</span><span class="es">Cambia la tonalidad con un clic.</span></b> <span class="en">From A to G, or to the key of your singer: every instrument moves together.</span><span class="es">De La a Sol, o al tono de tu cantante: todos los instrumentos se mueven juntos.</span></li>
+   <li><b><span class="en">Change the chords and the progression.</span><span class="es">Cambia los acordes y la progresión.</span></b> <span class="en">Try another progression, reharmonize a chorus or pick a different cadence for the ending. The app suggests options that sound right.</span><span class="es">Prueba otra progresión, rearmoniza un coro o elige otra cadencia para el final. La app te sugiere opciones que suenan bien.</span></li>
+   <li><b><span class="en">Adjust the tempo and the meter.</span><span class="es">Ajusta el tempo y el compás.</span></b> <span class="en">Slower for a ballad, or 4/4 to 6/8: the drums get a new pattern.</span><span class="es">Más lento para una balada, o de 4/4 a 6/8: la batería recibe un patrón nuevo.</span></li>
+   <li><b><span class="en">Build your version and export it.</span><span class="es">Arma tu versión y expórtala.</span></b> <span class="en">Join a verse from one song with a chorus from another, save it in your library and open it in Logic, Ableton, FL Studio or MuseScore.</span><span class="es">Une el verso de una canción con el coro de otra, guárdala en tu librería y ábrela en Logic, Ableton, FL Studio o MuseScore.</span></li>
+  </ol>
+  <p style="margin:16px 0 0;font-size:14px;color:var(--mute)"><span class="en">Mac first (Apple Silicon), Windows version in spring 2027. Coming soon: the Mac version will be available here as soon as it is signed by Apple. The MIDI bank works without it in any DAW.</span><span class="es">Primero para Mac (Apple Silicon); la versión para Windows llega en la primavera de 2027. Muy pronto: la de Mac estará disponible aquí en cuanto tenga la firma de Apple. El banco MIDI funciona sin ella en cualquier DAW.</span></p>
+ </div>
+</div></section>
+<section class="band est" id="musescore"><div class="wrap">
+ <span class="tag"><span class="en">Coming soon · plugin for MuseScore 4</span><span class="es">Muy pronto · plugin para MuseScore 4</span></span>
+ <h2><span class="en">HumanFeel for MuseScore: your score, arranged and played like a band</span><span class="es">HumanFeel para MuseScore: tu partitura, arreglada y tocada como una banda</span></h2>
+ <p class="lead"><span class="en">The HumanFeel engine inside MuseScore, the free notation program. Write a melody and it builds the band, harmonizes, arranges for sections and makes the playback sound human. Made for music teachers, arrangers and worship directors who work with sheet music.</span><span class="es">El motor de HumanFeel dentro de MuseScore, el programa gratuito de partituras. Escribe una melodía y crea la banda, armoniza, arregla para secciones y hace que la reproducción suene humana. Hecho para profesores, arreglistas y directores de alabanza que trabajan con partitura.</span></p>
+ <div class="shots ms"><figure><span class="en"><img src="media/ms_create_en.jpg" alt="HumanFeel Create plugin window in MuseScore 4" loading="lazy"></span><span class="es"><img src="media/ms_create_es.jpg" alt="Ventana Crear del plugin HumanFeel en MuseScore 4" loading="lazy"></span><figcaption><span class="en">Create the whole band from your chord symbols: genre, style, patterns, voicing and human sound</span><span class="es">Crea toda la banda desde tus cifrados: género, estilo, patrones, voicing y sonido humano</span></figcaption></figure><figure><img src="media/ms_check_en.jpg" alt="HumanFeel Check plugin results in MuseScore 4" loading="lazy"><figcaption><span class="en">Check: parallel fifths and octaves, range and crossed voices, marked in color</span><span class="es">Revisar: quintas y octavas paralelas, registro y voces cruzadas, marcadas en color</span></figcaption></figure><figure><img src="media/ms_harm_en.jpg" alt="HumanFeel Harmonize and reharmonize plugin" loading="lazy"><figcaption><span class="en">Reharmonize with 66 styles and 29 cadences</span><span class="es">Rearmoniza con 66 estilos y 29 cadencias</span></figcaption></figure><figure><img src="media/ms_human_en.jpg" alt="HumanFeel Humanize plugin" loading="lazy"><figcaption><span class="en">Humanize: reads your dynamics and adds breathing, bowing and phrasing</span><span class="es">Humaniza: lee tus matices y añade respiración, arco y fraseo</span></figcaption></figure></div>
+ <div class="fs"><div class="f"><h3><span class="en">Create a whole band from your score</span><span class="es">Crea una banda entera desde tu partitura</span></h3><p><span class="en">Melody, riff, solo, accompaniment, bass, drums, Latin percussion, breaks and fills: each staff gets its part, in 25 genres and 217 styles.</span><span class="es">Melodía, riff, solo, acompañamiento, bajo, batería, percusión latina, breaks y fills: cada pentagrama recibe su parte, en 25 géneros y 217 estilos.</span></p></div><div class="f"><h3><span class="en">Harmonize and reharmonize</span><span class="es">Armoniza y rearmoniza</span></h3><p><span class="en">Chords for any melody, 66 reharmonization styles, 29 cadences and melody harmonized in 2 to 5 voices.</span><span class="es">Acordes para cualquier melodía, 66 estilos de rearmonización, 29 cadencias y la melodía armonizada a 2-5 voces.</span></p></div><div class="f"><h3><span class="en">Arrange for sections</span><span class="es">Arregla para secciones</span></h3><p><span class="en">Split a part across brass, saxes or strings, with octave doublings or open voicings, every instrument in its register.</span><span class="es">Reparte una parte entre metales, saxos o cuerdas, con doblajes a la octava o voces abiertas, cada instrumento en su registro.</span></p></div><div class="f"><h3><span class="en">Human playback with one knob</span><span class="es">Reproducción humana con una perilla</span></h3><p><span class="en">It reads your dynamics, accents, staccato and tenuto, and adds breathing, bowing and phrasing to winds, brass and strings. Your notes never change.</span><span class="es">Lee tus matices, acentos, staccato y tenuto, y añade respiración, arco y fraseo a vientos, metales y cuerdas. Tus notas nunca cambian.</span></p></div><div class="f"><h3><span class="en">Check your score</span><span class="es">Revisa tu partitura</span></h3><p><span class="en">Notes out of range, parallel fifths and octaves and crossed voices, marked in color.</span><span class="es">Notas fuera de registro, quintas y octavas paralelas y voces cruzadas, marcadas en color.</span></p></div><div class="f"><h3><span class="en">Ideas and reductions</span><span class="es">Ideas y reducciones</span></h3><p><span class="en">Save fragments as ideas and paste them in any key, reduce a selection to piano, and mark hits and time code for video.</span><span class="es">Guarda fragmentos como ideas y pégalos en cualquier tonalidad, reduce lo seleccionado a piano y marca hits y código de tiempo para video.</span></p></div></div>
+</div></section>
+<section class="band" id="bank"><div class="wrap two">
+ <img class="cover" src="media/cover.jpg" alt="Worship MIDI Bank – 82 Songs, Humanized" loading="lazy">
+ <div>
+  <h2><span class="en">What's in the Worship MIDI Bank</span><span class="es">Qué trae el banco Worship MIDI</span></h2>
+  <div class="nums"><div><b>82</b><span class="en">worship songs</span><span class="es">canciones</span></div><div><b>164</b><span class="en">MIDI files</span><span class="es">archivos MIDI</span></div><div><b>2</b><span class="en">versions each</span><span class="es">versiones de cada una</span></div></div>
+  <div class="vs">
+   <div><h3><span class="en">Clean</span><span class="es">Limpia</span></h3><p><span class="en">The quantized version, right on the grid, perfect for editing and learning.</span><span class="es">La versión cuantizada, justa a la rejilla, ideal para editar y aprender.</span></p></div>
+   <div><h3><span class="en">Humanized</span><span class="es">Humanizada</span></h3><p><span class="en">Natural timing and velocity, vibrato and bends on lead lines, breathing dynamics on pads and strings.</span><span class="es">Tiempo y velocidad naturales, vibrato y bends en las melodías, dinámica que respira en pads y cuerdas.</span></p></div>
+  </div>
+  <ul class="list">
+   <li><span class="en">Every instrument on its own track, ready for any DAW</span><span class="es">Cada instrumento en su propia pista, listo para cualquier DAW</span></li>
+   <li><span class="en">No vocal tracks</span><span class="es">Sin pistas de voz</span></li>
+   <li><span class="en">Royalty-free for your songs, productions, videos and church services (no resale of the MIDI files)</span><span class="es">Libre de regalías para tus canciones, producciones, videos y cultos (no se permite revender los MIDI)</span></li>
+   <li><span class="en">Free update: new worship songs in 6/8, 3/4 and 12/8 at no extra cost</span><span class="es">Actualización gratis: nuevas canciones en 6/8, 3/4 y 12/8 sin costo extra</span></li>
+   <li><span class="en">Delivered as one ZIP file (about 2 MB)</span><span class="es">Se entrega en un archivo ZIP (unos 2 MB)</span></li>
+  </ul>
+  <p style="margin:0 0 10px;font-weight:600"><span class="en">Styles</span><span class="es">Estilos</span></p>
+  <div class="tags"><span>Pop worship</span><span>Alt rock</span><span>EDM funk</span><span>Gospel &amp; R&amp;B</span><span>Latin</span><span>Symphonic</span><span>Unplugged acoustic</span><span>House worship</span></div>
+  <p style="margin:24px 0 10px;font-weight:600"><span class="en">Works in</span><span class="es">Funciona en</span></p>
+  <div class="tags"><span>Logic</span><span>Ableton</span><span>FL Studio</span><span>Cubase</span><span>Reaper</span><span>GarageBand</span><span>MuseScore</span></div>
+  <div class="cta" style="margin-top:28px"><a class="btn buy" href="https://payhip.com/b/U9V6o"><span class="en">Buy now · US$69</span><span class="es">Comprar ahora · US$69</span></a></div>
+  <div style="margin-top:22px;padding:22px;border:1px dashed var(--line);border-radius:18px">
+   <h3 style="margin:0 0 6px"><span class="en">Try it free: 5 complete songs</span><span class="es">Pruébalo gratis: 5 canciones completas</span></h3>
+   <p style="margin:0 0 14px;color:var(--mute)"><span class="en">Not a 30-second clip: 5 full songs from the bank, in 5 different styles, each one clean and humanized. Open them in your DAW, play them with your own sounds. This is just a small taste: the best is waiting in all 82 songs of the full bank.</span><span class="es">No es un trocito de 30 segundos: 5 canciones completas del banco, de 5 estilos distintos, cada una limpia y humanizada. Ábrelas en tu DAW, tócalas con tus sonidos. Esto es solo una probadita: lo mejor te espera en las 82 canciones del banco completo.</span></p>
+   <a class="btn ghost" href="https://payhip.com/b/rgei7"><span class="en">Download the 5 free songs</span><span class="es">Descargar las 5 canciones gratis</span></a>
+  </div>
+ </div>
+</div></section>
+
+<style>
+#software{background:var(--bg2)}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px;margin-top:26px}
+.s{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.s p{margin:0;color:var(--mute)}.s .k{font-size:13px;color:var(--g);font-weight:600}
+.s .st{margin-top:auto;padding-top:10px;font-size:14px;color:var(--ink);font-weight:600}
+</style>
+<style>
+.learn .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.learn .c{border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--card)}
+.learn .c h3{margin:0 0 10px;font:600 18px Sora,sans-serif}
+.learn .c ul{margin:0;padding-left:18px;color:var(--mute)}.learn .c li{margin:6px 0}
+@media(max-width:900px){.learn .cols{grid-template-columns:1fr}}
+</style>
+<section class="band learn" id="learn"><div class="wrap">
+ <h2><span class="en">Every song is also a lesson</span><span class="es">Cada canción es también una clase</span></h2>
+ <p class="lead"><span class="en">Each MIDI comes with its own step-by-step guide (TXT). You don't just get the notes: you learn how to make them sound like real musicians.</span><span class="es">Cada MIDI trae su propia guía paso a paso (TXT). No solo te llevas las notas: aprendes a hacer que suenen como músicos de verdad.</span></p>
+ <div class="cols">
+  <div class="c"><h3><span class="en">Humanize in your DAW</span><span class="es">Humaniza en tu DAW</span></h3><ul>
+   <li><span class="en">Logic Pro: Humanize, Q-Strength and Articulation Sets</span><span class="es">Logic Pro: Humanize, Q-Strength y Articulation Sets</span></li>
+   <li><span class="en">Ableton Live: Groove Pool and the Velocity effect</span><span class="es">Ableton Live: Groove Pool y el efecto Velocity</span></li>
+   <li><span class="en">FL Studio, Cubase, Studio One, Reaper and MuseScore</span><span class="es">FL Studio, Cubase, Studio One, Reaper y MuseScore</span></li></ul></div>
+  <div class="c"><h3><span class="en">Make your plugins sound real</span><span class="es">Haz que tus plugins suenen reales</span></h3><ul>
+   <li><span class="en">Drums: EZdrummer, Superior Drummer, Addictive Drums, Drum Rack</span><span class="es">Batería: EZdrummer, Superior Drummer, Addictive Drums, Drum Rack</span></li>
+   <li><span class="en">Bass and 808: glide, saturation, tight with the kick</span><span class="es">Bajo y 808: glide, saturación, pegado al bombo</span></li>
+   <li><span class="en">Guitars, strings, brass and winds: strumming, bowing, breathing</span><span class="es">Guitarras, cuerdas, metales y vientos: rasgueo, arco, respiración</span></li></ul></div>
+  <div class="c"><h3><span class="en">Understand the style</span><span class="es">Entiende el estilo</span></h3><ul>
+   <li><span class="en">Tempo, key and every track explained</span><span class="es">Tempo, tonalidad y cada pista explicada</span></li>
+   <li><span class="en">How the genre is played, in practice</span><span class="es">Cómo se toca el género, en la práctica</span></li>
+   <li><span class="en">The golden rules: alive, not sloppy</span><span class="es">Las reglas de oro: vivo, no desordenado</span></li></ul></div>
+ </div>
+</div></section>
+<section class="band est" id="next-libs"><div class="wrap">
+ <span class="tag"><span class="en">On the way</span><span class="es">En camino</span></span>
+ <h2><span class="en">More MIDI libraries are coming, genre by genre</span><span class="es">Vienen más librerías MIDI, género por género</span></h2>
+ <p class="lead"><span class="en">Complete songs with every part played, in the styles you love. Together with HumanFeel Estudio and the MIDI Bank app, you will never run out of ideas: HumanFeel becomes your arranging tutor and your studio partner, so your projects grow and your dreams as a producer come true.</span><span class="es">Canciones completas con todas sus partes tocadas, en los estilos que amas. Junto con HumanFeel Estudio y la app del banco MIDI, nunca te faltarán ideas: HumanFeel se convierte en tu tutor de arreglos y en tu compañero de estudio, para que tus proyectos crezcan y tus sueños como productor se hagan realidad.</span></p>
+ <div class="fs"><div class="f"><h3><span class="en">Worship &amp; Gospel</span><span class="es">Alabanza y gospel</span></h3><p><span class="en">Gospel soul, upbeat praise, Christian reggaeton, praise trap</span><span class="es">Gospel soul, alabanza alegre, reggaetón cristiano, praise trap</span></p></div><div class="f"><h3><span class="en">Trap, Drill &amp; R&amp;B</span><span class="es">Trap, drill y R&amp;B</span></h3><p><span class="en">Baroque and orchestral trap, neo-soul, jazzy sax trap, R&amp;B house</span><span class="es">Trap barroco y orquestal, neo-soul, jazzy sax trap, R&amp;B house</span></p></div><div class="f"><h3><span class="en">Cinematic &amp; Symphonic</span><span class="es">Cinemático y sinfónico</span></h3><p><span class="en">Hollywood-style orchestra, from overture to epic finale</span><span class="es">Orquesta estilo Hollywood, de la obertura al final épico</span></p></div><div class="f"><h3><span class="en">Cuban &amp; Salsa</span><span class="es">Cubano y salsa</span></h3><p><span class="en">Son cubano, salsa dura, guaracha, reparto</span><span class="es">Son cubano, salsa dura, guaracha, reparto</span></p></div><div class="f"><h3><span class="en">Caribbean &amp; Latin</span><span class="es">Caribe y Latinoamérica</span></h3><p><span class="en">Bachata, merengue, Haitian kompa, Mexican ranchera</span><span class="es">Bachata, merengue, kompa haitiano, ranchera mexicana</span></p></div><div class="f"><h3><span class="en">Latin &amp; Brazilian urban</span><span class="es">Urbano latino y brasileño</span></h3><p><span class="en">The evolution of urban Latin and Brazilian music</span><span class="es">La evolución de la música urbana latina y brasileña</span></p></div><div class="f"><h3><span class="en">Flamenco</span><span class="es">Flamenco</span></h3><p><span class="en">A journey through the flamenco styles</span><span class="es">Un recorrido por los estilos del flamenco</span></p></div><div class="f"><h3><span class="en">Rock, Funk &amp; Jazz</span><span class="es">Rock, funk y jazz</span></h3><p><span class="en">50s rock, 70s funk, atmospheric rock, vocal jazz, acoustic guitars</span><span class="es">Rock de los 50, funk de los 70, rock atmosférico, jazz vocal, guitarras acústicas</span></p></div></div>
+ <p style="margin:28px 0 0;font:600 clamp(20px,2.4vw,28px) Sora,sans-serif"><span class="en">No more blank screens. <em style="font-style:normal;color:#2BD67B">Just ideas, ready to become your song.</em></span><span class="es">Se acabó la pantalla en blanco. <em style="font-style:normal;color:#2BD67B">Solo ideas, listas para convertirse en tu canción.</em></span></p>
+</div></section>
+<section class="band" id="next"><div class="wrap">
+ <div class="c" style="border:1px solid #2BD67B;border-radius:18px;padding:clamp(22px,3vw,36px);background:linear-gradient(135deg,rgba(43,214,123,.10),rgba(255,255,255,.02))">
+  <p style="margin:0 0 8px;font:600 13px Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#2BD67B"><span class="en">Next update · coming soon</span><span class="es">Próxima actualización · muy pronto</span></p>
+  <h2 style="margin:0 0 12px"><span class="en">Sheet Music Edition</span><span class="es">Edición con partituras</span></h2>
+  <p class="lead" style="margin:0 0 14px"><span class="en">Every song as a full score and individual parts in MusicXML, ready to open in MuseScore, Finale, Sibelius or Dorico. Print the parts for your band or orchestra, transpose them, and teach with real arrangements.</span><span class="es">Cada canción con partitura general y partes individuales en MusicXML, lista para abrir en MuseScore, Finale, Sibelius o Dorico. Imprime las partes para tu banda u orquesta, transpórtalas y enseña con arreglos reales.</span></p>
+  <p style="margin:0;color:var(--mute)"><span class="en"><b style="color:var(--ink)">US$39</b> on its own, or <b style="color:var(--ink)">US$89</b> together with the MIDI Bank.</span><span class="es"><b style="color:var(--ink)">US$39</b> sola, o <b style="color:var(--ink)">US$89</b> junto con el banco MIDI.</span></p>
+ </div>
+</div></section>
+<section class="band" id="software"><div class="wrap">
+ <h2><span class="en">Music software, coming soon</span><span class="es">Software musical, muy pronto</span></h2>
+ <p class="lead"><span class="en">Tools I build to make music software feel human. They will be sold here as they are ready. The HumanFeel apps are for Mac (Apple Silicon) for now. Windows versions arrive in spring 2027.</span><span class="es">Herramientas que construyo para que el software musical suene humano. Se venderán aquí a medida que estén listas. Por ahora, las apps de HumanFeel son para Mac (Apple Silicon). Las versiones para Windows llegan en la primavera de 2027.</span></p>
+ <div class="sw" id="sw"></div>
+</div></section>
+
+<style>
+.about .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.about blockquote{margin:0 0 18px;font-size:18px;color:var(--ink)}
+.about .sig{color:var(--mute)}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:clamp(24px,4vw,44px)}
+.gal figure{margin:0;position:relative;border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.gal img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 12px;background:linear-gradient(transparent,rgba(4,12,8,.85));font:600 15px Sora,sans-serif}
+@media(max-width:820px){.about .top{grid-template-columns:1fr}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band about" id="about"><div class="wrap">
+ <div class="top">
+  <div>
+   <h2><span class="en">Made by a worship musician</span><span class="es">Hecho por un músico de alabanza</span></h2>
+   <p class="sig" style="margin:0">Daniel Trápaga (Danyloops) · <span class="en">multi-instrumentalist, music teacher and founder of HumanFeel</span><span class="es">multi-instrumentista, profesor de música y fundador de HumanFeel</span></p>
+  </div>
+  <blockquote><span class="en">“As a musician, music teacher and director of worship bands and orchestras for more than 20 years, I created this for you. Everything I build at HumanFeel has one goal: to put professional, human-sounding music in your hands, so you can learn faster, create with confidence and serve with excellence.”</span><span class="es">“Como músico, profesor de música y director de bandas y orquestas de alabanza por más de 20 años, creé esto para ti. Todo lo que construyo en HumanFeel tiene un solo propósito: poner en tus manos música profesional y con sentimiento humano, para que aprendas más rápido, crees con confianza y sirvas con excelencia.”</span></blockquote>
+ </div>
+ <div class="gal">
+  <figure><img src="media/p4.jpg" alt="Daniel Trápaga with studio headphones" loading="lazy"><figcaption><span class="en">Producer</span><span class="es">Productor</span></figcaption></figure>
+  <figure><img src="media/p1.jpg" alt="Daniel Trápaga with a trumpet" loading="lazy"><figcaption><span class="en">Trumpet</span><span class="es">Trompeta</span></figcaption></figure>
+  <figure><img src="media/p2.jpg" alt="Daniel Trápaga playing bass" loading="lazy"><figcaption><span class="en">Bass</span><span class="es">Bajo</span></figcaption></figure>
+  <figure><img src="media/p3.jpg" alt="Daniel Trápaga in a tuxedo" loading="lazy"><figcaption><span class="en">Music director</span><span class="es">Director musical</span></figcaption></figure>
+ </div>
+</div></section>
+
+<style>
+#faq{background:var(--bg2)}
+details{border-bottom:1px solid var(--line);padding:6px 0}summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px;list-style:none;display:flex;justify-content:space-between;gap:12px}summary::after{content:"+";color:var(--g);font-size:22px;line-height:1}details[open] summary::after{content:"–"}
+details p{margin:0 0 14px;color:var(--mute);max-width:70ch}
+</style>
+<section class="band" id="faq"><div class="wrap" style="max-width:860px">
+ <h2><span class="en">Questions</span><span class="es">Preguntas</span></h2>
+ <div id="fq"></div>
+ <div style="margin-top:36px;padding:26px;border:1px solid var(--line);border-radius:18px;text-align:center">
+  <h3 style="margin:0 0 8px"><span class="en">Curious? Write to me</span><span class="es">¿Tienes curiosidad? Escríbeme</span></h3>
+  <p style="margin:0 0 18px;color:var(--mute)"><span class="en">Questions about the MIDI, your DAW or your church band: I answer personally.</span><span class="es">Preguntas sobre los MIDI, tu DAW o tu banda de alabanza: te respondo personalmente.</span></p>
+  <a class="btn buy" href="mailto:humanfeel26@gmail.com?subject=HumanFeel%20MIDI%20-%20Question"><span class="en">Write to me</span><span class="es">Escríbeme</span></a>
+  <p style="margin:12px 0 0;font-size:14px;color:var(--mute)">humanfeel26@gmail.com</p>
+ </div>
+</div></section>
+
+<style>
+footer{padding:36px max(5vw,16px);border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
+</style>
+<footer><div class="wrap">
+ <span><b style="color:var(--ink)">HumanFeel</b> · Daniel Trápaga (Danyloops)</span>
+ <span><span class="en">Contact:</span><span class="es">Contacto:</span> <a href="mailto:humanfeel26@gmail.com">humanfeel26@gmail.com</a></span>
+ <a href="https://payhip.com/HumanFeel"><span class="en">Store on Payhip</span><span class="es">Tienda en Payhip</span></a>
+</div></footer>
+
+<script>
+{
+const demos=[
+ ["Electric Praise","EDM funk worship"],["Hillsong Style Symphonic","Epic ambient · 4/4"],["Latin Worship Fusion","Upbeat latin"],
+ ["Worship Unplugged","Acoustic ballad · cajón"],["Electronic Celebration","Driving synth pop worship"],["Dynamic Anthem","Stadium pop-rock worship"],
+ ["Holy House Worship","Funk slap groove"],["Worship Project","Gospel R&B"],["Holy EDM House","Heavy EDM worship"],
+ ["Symphonic Worship Anthem","Lush orchestral · Triumph"],["Hillsong Style","Acoustic pop worship"],
+ ["Baroque Shadows","Baroque trap-drill"],["Chamber Trap","Classical trap"],["Concrete Overture","Cinematic drill"],
+ ["Above the Roar","Cinematic orchestral trap"],["Crimson Waltz Trap","Romantic waltz trap"],["Still Holding On","Soulful trap R&B"],
+ ["Midnight Ivory","Emotional trap R&B"],["Velvet Keys","Neo-soul"],["Glass & 808s","Neo-soul trap"],
+ ["Hollywood Underground","Cinematic orchestral drill"],["Golden Hour Echoes","Dynamic soul trap"]];
+const groups={0:['<span class="en">Worship MIDI Bank</span><span class="es">Banco MIDI de alabanza</span><small class="gs"><span class="en">Press <b>MIDI</b> to hear the file with basic sounds, then <b>Original</b> to hear the finished song it comes from. With your own plugins, and the mix presets in HumanFeel Estudio, you bring the MIDI closer to that sound.</span><span class="es">Dale a <b>MIDI</b> para oír el archivo con sonidos básicos y a <b>Original</b> para oír la canción terminada de la que sale. Con tus propios plugins y los presets de mezcla de HumanFeel Estudio, acercas el MIDI a ese sonido.</span></small>'],11:['<span class="en">Trap, Drill, R&amp;B &amp; Neo-Soul MIDI Library · coming soon</span><span class="es">Librería MIDI Trap, Drill, R&amp;B y Neo-Soul · muy pronto</span>']};
+const play='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>',pause='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+const ORIG=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22];const src={};
+const dl=document.getElementById('dl');
+dl.innerHTML=demos.map((d,i)=>(groups[i]?`<h3 class="grp">${groups[i][0]}</h3>`:'')+`<div class="d" id="d${i}"><button class="pl" data-i="${i}" aria-label="Play ${d[0]}">${play}</button><div style="flex:1"><div class="t">${d[0]}</div><div class="s">${d[1]}</div><div class="bar"><i id="b${i}"></i></div></div>${ORIG.includes(i+1)?`<div class="ab" data-i="${i}"><button class="on" data-s="m">MIDI</button><button data-s="o">Original</button></div>`:''}</div>`).join('');
+const au=new Audio();let cur=-1;
+const stop=()=>{if(cur<0)return;document.getElementById('d'+cur).classList.remove('on');document.querySelector(`.pl[data-i="${cur}"]`).innerHTML=play};
+const url=i=>{const n=String(i+1).padStart(2,'0');return src[i]==='o'?'media/orig'+n+'.mp3':'media/demo'+n+'.mp3'};
+dl.addEventListener('click',e=>{const t=e.target.closest('.ab button');if(t){const g=t.parentNode,i=+g.dataset.i;if(src[i]===t.dataset.s||(!src[i]&&t.dataset.s==='m'))return;
+ src[i]=t.dataset.s;g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===t));
+ if(i===cur){const p=au.currentTime,was=!au.paused;au.src=url(i);au.currentTime=p;if(was)au.play().catch(()=>{})}
+ else{document.querySelector(`.pl[data-i="${i}"]`).click()}return}
+ const b=e.target.closest('.pl');if(!b)return;const i=+b.dataset.i;
+ if(i===cur&&!au.paused){au.pause();b.innerHTML=play;return}
+ if(i!==cur){stop();cur=i;au.src=url(i)}
+ au.play().then(()=>{b.innerHTML=pause;document.getElementById('d'+i).classList.add('on')}).catch(()=>{})});
+au.addEventListener('timeupdate',()=>{if(cur>=0&&au.duration)document.getElementById('b'+cur).style.width=(au.currentTime/au.duration*100)+'%'});
+au.addEventListener('ended',()=>{stop();document.getElementById('b'+cur).style.width='0';const n=cur+1;cur=-1;if(n<demos.length)document.querySelector(`.pl[data-i="${n}"]`).click()});
+
+const sw=[
+ ["HumanFeel Estudio",{en:"MIDI studio and Logic plugin · Mac first, Windows in spring 2027",es:"Estudio MIDI y plugin para Logic · primero Mac, Windows en primavera de 2027"},{en:"Humanizes MIDI band by band: real drummer hands, pocket, phrasing and dynamics, with a mixer and effects.",es:"Humaniza el MIDI instrumento por instrumento: manos de baterista, pocket, fraseo y dinámica, con mezclador y efectos."}],
+ ["Reproductor by HumanFeel",{en:"MIDI player · Mac first, Windows in spring 2027",es:"Reproductor MIDI · primero Mac, Windows en primavera de 2027"},{en:"Listen to any MIDI with realistic sounds and 69 mix presets, adjust each track, and take home a mixing and mastering guide for every style.",es:"Escucha cualquier MIDI con sonidos realistas y 69 mezclas, ajusta cada pista y llévate una guía de mezcla y master por estilo."}],
+ ["HumanFeel for MuseScore",{en:"MuseScore plugin",es:"Plugin para MuseScore"},{en:"Brings human feel to the playback of your scores in MuseScore.",es:"Da sentimiento humano a la reproducción de tus partituras en MuseScore."}],
+ ["Ritmo Latino",{en:"Latin percussion tool",es:"Herramienta de percusión latina"},{en:"Latin percussion parts that play like a real percussionist.",es:"Partes de percusión latina que suenan como un percusionista de verdad."}]];
+document.getElementById('sw').innerHTML=sw.map(s=>`<div class="s"><span class="k"><span class="en">${s[1].en}</span><span class="es">${s[1].es}</span></span><h3>${s[0]}</h3><p><span class="en">${s[2].en}</span><span class="es">${s[2].es}</span></p><span class="st"><span class="en">Coming soon</span><span class="es">Próximamente</span></span></div>`).join('');
+
+const fq=[
+ [{en:"What exactly do I download?",es:"¿Qué descargo exactamente?"},{en:"One ZIP with 164 MIDI files: each of the 82 songs in a clean and a humanized version. MIDI only, no audio.",es:"Un ZIP con 164 archivos MIDI: cada una de las 82 canciones en versión limpia y humanizada. Solo MIDI, sin audio."}],
+ [{en:"Can I use them in my church and my productions?",es:"¿Puedo usarlas en mi iglesia y mis producciones?"},{en:"Yes. They are royalty-free for your own songs, productions, videos and church services. Reselling or sharing the MIDI files themselves is not allowed.",es:"Sí. Son libres de regalías para tus canciones, producciones, videos y cultos. Lo que no se permite es revender o compartir los archivos MIDI."}],
+ [{en:"Which programs open them?",es:"¿Con qué programas se abren?"},{en:"Any program that opens MIDI: Logic, Ableton, FL Studio, Cubase, Reaper, GarageBand, MuseScore and more.",es:"Cualquiera que abra MIDI: Logic, Ableton, FL Studio, Cubase, Reaper, GarageBand, MuseScore y más."}],
+ [{en:"Do I need a Mac? Is there a Windows version?",es:"¿Necesito una Mac? ¿Habrá versión para Windows?"},{en:"Not for the MIDI files: they work on Mac and Windows in any program that opens MIDI. The HumanFeel apps (HumanFeel Estudio, the Reproductor and HumanFeel MIDI Bank) are for Mac (Apple Silicon) for now. Windows versions are planned for spring 2027.",es:"Para los archivos MIDI, no: funcionan en Mac y Windows en cualquier programa que abra MIDI. Las apps de HumanFeel (HumanFeel Estudio, el Reproductor y HumanFeel MIDI Bank) por ahora son para Mac (Apple Silicon). Las versiones para Windows llegan en la primavera de 2027."}],
+ [{en:"Do the files include vocals?",es:"¿Traen voz?"},{en:"No. There are no vocal tracks, only the band.",es:"No. No hay pistas de voz, solo la banda."}],
+ [{en:"Will there be updates?",es:"¿Habrá actualizaciones?"},{en:"Yes. Buyers will get new worship songs in 6/8, 3/4 and 12/8 at no extra cost.",es:"Sí. Quien compra recibirá nuevas canciones en 6/8, 3/4 y 12/8 sin costo extra."}],
+ [{en:"Can I try it before buying?",es:"¿Puedo probarlo antes de comprar?"},{en:"Yes. Download the free pack: 5 complete songs from the bank, clean and humanized. Because they are digital files, purchases of the full bank are not refundable, so try the free pack first.",es:"Sí. Descarga el pack gratis: 5 canciones completas del banco, limpias y humanizadas. Como son archivos digitales, la compra del banco completo no tiene devolución; por eso, prueba primero el pack gratis."}],
+ [{en:"How do I pay?",es:"¿Cómo pago?"},{en:"Checkout happens on Payhip, and the download link arrives right after payment.",es:"El pago se hace en Payhip y el enlace de descarga llega justo después de pagar."}]];
+document.getElementById('fq').innerHTML=fq.map(q=>`<details><summary><span class="en">${q[0].en}</span><span class="es">${q[0].es}</span></summary><p><span class="en">${q[1].en}</span><span class="es">${q[1].es}</span></p></details>`).join('');
+
+const root=document.documentElement,lb=document.getElementById('lang');
+const setL=l=>{root.dataset.l=l;root.lang=l;lb.textContent=l==='en'?'ES':'EN';try{localStorage.setItem('hf-lang',l)}catch(e){}};
+let saved=null;try{saved=localStorage.getItem('hf-lang')}catch(e){}
+setL(saved||((navigator.language||'').startsWith('es')?'es':'en'));
+lb.addEventListener('click',()=>setL(root.dataset.l==='en'?'es':'en'));
+}
+</script>
+<!-- XMAS START: remove this whole block (and the XMAS hat in the logo) after the holidays -->
+<style>
+.xhat{position:absolute;left:-14px;top:-16px;width:30px;transform:rotate(-18deg);pointer-events:none}
+.xbar{position:relative;z-index:40;background:linear-gradient(90deg,#7a0f1d,#b3172c,#7a0f1d);color:#fff;text-align:center;padding:10px 16px;font:600 15px Sora,sans-serif}
+.xbar a{color:#ffe08a;margin-left:8px}
+.xgar{height:22px;background:radial-gradient(circle at 12px 6px,#d7263d 5px,transparent 6px) 0 0/48px 22px,radial-gradient(circle at 36px 10px,#f2c14e 5px,transparent 6px) 0 0/48px 22px,radial-gradient(circle at 24px 2px,#2BD67B 4px,transparent 5px) 0 0/48px 22px;opacity:.9}
+.xgift{display:inline-block;margin:0 0 12px;padding:6px 12px;border-radius:999px;background:rgba(215,38,61,.18);color:#ff8a98;font:600 13px Sora,sans-serif}
+#xsnow{position:fixed;inset:0;pointer-events:none;z-index:30}
+@media (prefers-reduced-motion:reduce){#xsnow{display:none}}
+</style>
+<canvas id="xsnow" aria-hidden="true"></canvas>
+<script>
+(function(){
+ var bar=document.createElement('div');bar.className='xbar';
+ bar.innerHTML='<svg viewBox="0 0 20 40" width="14" height="28" style="vertical-align:middle;margin:0 8px" aria-hidden="true"><path d="M14 38V12a6 6 0 0 0-12 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M14 38V12a6 6 0 0 0-12 0" fill="none" stroke="#d7263d" stroke-width="5" stroke-dasharray="4 4" stroke-linecap="butt"/></svg><span class="en">🎄 Christmas launch · Give a musician 82 complete worship songs this Christmas.</span><span class="es">🎄 Lanzamiento de Navidad · Regálale a un músico 82 canciones de alabanza completas esta Navidad.</span><a href="https://payhip.com/b/U9V6o"><span class="en">Get it for US$69 →</span><span class="es">Llévatelo por US$69 →</span></a><svg viewBox="0 0 20 40" width="14" height="28" style="vertical-align:middle;margin:0 8px" aria-hidden="true"><path d="M14 38V12a6 6 0 0 0-12 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M14 38V12a6 6 0 0 0-12 0" fill="none" stroke="#d7263d" stroke-width="5" stroke-dasharray="4 4" stroke-linecap="butt"/></svg>';
+ document.body.insertBefore(bar,document.body.firstChild);
+ var g=document.createElement('div');g.className='xgar';var nav=document.querySelector('nav');if(nav&&nav.parentNode)nav.parentNode.insertBefore(g,nav.nextSibling);
+ var h1=document.querySelector('#top h1');if(h1){var t=document.createElement('span');t.className='xgift';t.innerHTML='<svg viewBox="0 0 20 40" width="14" height="28" style="vertical-align:middle;margin:0 8px" aria-hidden="true"><path d="M14 38V12a6 6 0 0 0-12 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M14 38V12a6 6 0 0 0-12 0" fill="none" stroke="#d7263d" stroke-width="5" stroke-dasharray="4 4" stroke-linecap="butt"/></svg><span class="en">🎁 The perfect gift for a worship musician</span><span class="es">🎁 El regalo perfecto para un músico de alabanza</span>';h1.parentNode.insertBefore(t,h1)}
+ var c=document.getElementById('xsnow'),x=c.getContext('2d'),F=[];
+ function sz(){c.width=innerWidth;c.height=innerHeight}sz();addEventListener('resize',sz);
+ for(var i=0;i<70;i++)F.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1+Math.random()*2.5,s:.3+Math.random()*.9,d:Math.random()*6});
+ (function loop(){x.clearRect(0,0,c.width,c.height);x.fillStyle='rgba(255,255,255,.8)';
+  F.forEach(function(f){f.y+=f.s;f.d+=.01;f.x+=Math.sin(f.d)*.4;if(f.y>c.height){f.y=-5;f.x=Math.random()*c.width}x.beginPath();x.arc(f.x,f.y,f.r,0,6.3);x.fill()});
+  requestAnimationFrame(loop)})();
+})();
+</script>
+<!-- XMAS END -->
+</body>
+</html>
